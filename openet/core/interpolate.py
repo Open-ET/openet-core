@@ -13,7 +13,7 @@ def daily(
         source_coll,
         interp_days=32,
         interp_method='linear',
-        use_joins=False,
+        use_joins=True,
         compute_product=False,
         resample_method='nearest',
 ):
