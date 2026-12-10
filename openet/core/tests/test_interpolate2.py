@@ -1,13 +1,8 @@
-from datetime import datetime, timezone
-import logging
-
 import ee
 import pytest
 
 import openet.core.interpolate as interpolate
 import openet.core.utils as utils
-
-logging.basicConfig(level=logging.DEBUG, format='%(message)s')
 
 
 def test_ee_init():
