@@ -1,6 +1,6 @@
 import argparse
 import calendar
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 import itertools
 import json
 import logging
@@ -456,8 +456,8 @@ def print_ee_tasks(tasks):
 
     for desc, task in tasks.items():
         if task['state'] == 'RUNNING':
-            start_dt = datetime.fromtimestamp(task['start_timestamp_ms'] / 1000, tz=timezone.utc)
-            update_dt = datetime.fromtimestamp(task['update_timestamp_ms'] / 1000, tz=timezone.utc)
+            start_dt = datetime.fromtimestamp(task['start_timestamp_ms'] / 1000, tz=UTC)
+            update_dt = datetime.fromtimestamp(task['update_timestamp_ms'] / 1000, tz=UTC)
             logging.debug('  {:8s} {}  {:0.2f}  {}'.format(
                 task['state'], task['description'],
                 (update_dt - start_dt).total_seconds() / 3600,
@@ -701,7 +701,7 @@ def point_coll_value(coll, xy, scale=1):
 
     for row in output[1:]:
         # TODO: Add support for images that don't have a system:time_start
-        date = datetime.fromtimestamp(row[3] / 1000.0, tz=timezone.utc).strftime('%Y-%m-%d')
+        date = datetime.fromtimestamp(row[3] / 1000.0, tz=UTC).strftime('%Y-%m-%d')
         for k, v in col_dict.items():
             info_dict[k][date] = row[col_dict[k]]
 

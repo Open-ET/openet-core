@@ -1,6 +1,4 @@
-from datetime import datetime
 import math
-import pprint
 
 import ee
 import pytest
